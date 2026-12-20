@@ -35,9 +35,9 @@ export const TOOL_CATALOG: ToolGroup[] = [
     title: 'Sessions (local)',
     tools: [
       { name: 'list_accounts', desc: 'List signed-in accounts', required: true },
-      { name: 'login', desc: 'Sign in to a new account', required: true },
-      { name: 'logout', desc: 'Drop a session', mutating: true, required: true },
-      { name: 'open_settings', desc: 'Open this settings page', required: true },
+      { name: 'login', desc: 'Sign in to a new account' },
+      { name: 'logout', desc: 'Drop a session', mutating: true },
+      { name: 'open_settings', desc: 'Open this settings page' },
     ],
   },
   {
