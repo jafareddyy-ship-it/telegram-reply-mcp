@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: unified-mcp
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: telegram-session
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: TELEGRAM_AGENT_HOME
+        value: /var/data/telegram-agent
+      - key: MCP_TELEGRAM_TOOLS
+        value: list_accounts,list_dialogs,search_dialogs,list_messages,search_messages,search_global,get_message,get_me,resolve_username,send_message
+      - key: TELEGRAM_API_ID
+        sync: false
+      - key: TELEGRAM_API_HASH
+        sync: false
+      - key: MCP_AUTH_TOKEN
+        generateValue: true
