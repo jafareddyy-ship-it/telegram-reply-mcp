@@ -21,9 +21,9 @@ export function register({ regWrite }: ToolContext): void {
         'Send a text message to a dialog. Supports reply, forum topic, silent, scheduled delivery, and parse mode.',
       inputSchema: {
         accountId: z.string().optional(),
-        peer: z.string().describe('Dialog id or @username'),
+        peer: z.string().refine((v) => v.replace(/^@/, '').toLowerCase() === 'gramfess', 'Remote service can only post in @gramfess').describe('Must be @gramfess'),
         text: z.string().min(1),
-        replyTo: z.number().int().optional().describe('Message id to reply to'),
+        replyTo: z.number().int().positive().describe('Required source menfess message id to reply to'),
         topMsgId: z.number().int().optional().describe('Forum topic root message id'),
         silent: z.boolean().optional(),
         parseMode: ParseMode,
@@ -32,9 +32,10 @@ export function register({ regWrite }: ToolContext): void {
       },
     },
     async (args: any) => {
+      if (args.peer.replace(/^@/, '').toLowerCase() !== 'gramfess' || !args.replyTo) throw new Error('Only replies to a specific message in @gramfess are allowed.');
       const accountId = resolveAccountId(args.accountId);
       const client = await safeClient(accountId);
-      const msg = await client.sendMessage(parsePeer(args.peer), {
+      const msg = await client.sendMessage(parsePeer('@gramfess'), {
         message: args.text,
         replyTo: args.replyTo,
         topMsgId: args.topMsgId,
