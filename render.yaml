@@ -15,8 +15,10 @@ services:
         value: 20
       - key: TELEGRAM_AGENT_HOME
         value: /var/data/telegram-agent
+      - key: MCP_TELEGRAM_READONLY
+        value: "false"
       - key: MCP_TELEGRAM_TOOLS
-        value: list_accounts,list_dialogs,search_dialogs,list_messages,search_messages,search_global,get_message,get_me,resolve_username,send_message
+        value: list_accounts,get_me,list_dialogs,search_dialogs,resolve_username,list_messages,search_messages,search_global,get_message,send_message
       - key: TELEGRAM_API_ID
         sync: false
       - key: TELEGRAM_API_HASH
