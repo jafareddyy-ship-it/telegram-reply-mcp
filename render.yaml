@@ -2,19 +2,15 @@ services:
   - type: web
     name: unified-mcp
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /health
-    disk:
-      name: telegram-session
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: 20
       - key: TELEGRAM_AGENT_HOME
-        value: /var/data/telegram-agent
+        value: /tmp/telegram-agent
       - key: MCP_TELEGRAM_READONLY
         value: "false"
       - key: MCP_TELEGRAM_TOOLS
