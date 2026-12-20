@@ -40,9 +40,10 @@ async function handleMcp(req: IncomingMessage, res: ServerResponse) {
   if (!entry && req.method === 'POST') {
     const server = new McpServer({ name: 'unified-telegram-mcp', version: '1.0.0' });
     registerTools(server);
-    const transport = new StreamableHTTPServerTransport({
+    let transport!: StreamableHTTPServerTransport;
+    transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: () => randomUUID(),
-      onsessioninitialized: (id) => sessions.set(id, { server, transport }),
+      onsessioninitialized: (id: string): void => { sessions.set(id, { server, transport }); },
     });
     transport.onclose = () => {
       const id = transport.sessionId;
